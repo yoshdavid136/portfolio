@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Allen projects</title>
-<meta name="claude:search" content="A software portfolio with 14 computer science projects, finished and unfinished. Visitors run working demos in the page: a pathfinding grid, a running app, a text editor, a Kubernetes cluster, a profile scorer and a video clip picker. Bold track-blue and white page with coral accents. Also: developer portfolio, project showcase, personal site.">
+<meta name="claude:search" content="A software portfolio with 14 computer science projects, finished and unfinished. Visitors run working demos in the page: a pathfinding grid, a running app, a text editor, a Kubernetes cluster, a profile scorer and a video clip picker. Work experience, skills and contact details are at the end. Bold track-blue and white page with coral accents. Also: developer portfolio, project showcase, personal site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -52,11 +52,11 @@ h1{font-size:clamp(42px,5.2vw,68px);margin-bottom:20px}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hero"><div class="wrap">
-  <nav aria-label="Main"><b>David Allen</b><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/yoshdavid136">GitHub</a></nav>
+  <nav aria-label="Main"><b>David Allen</b><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <div class="in">
     <div>
       <h1>I build software you can try</h1>
-      <p>I’m a computer science student at Southern Nazarene University. Below are 14 projects, finished and unfinished, with what each one does and how it works.</p>
+      <p>I’m an honors student in computer science and finance at Southern Nazarene University. I want to get into consulting, and I’m looking for internships. Below are 14 projects, finished and unfinished, with what each one does and how it works.</p>
       <p>This grid is one of them. Two search algorithms race from <b>S</b> to <b>G</b>. Click cells to add or remove walls.</p>
     </div>
     <div>
@@ -259,16 +259,44 @@ Check the category for the spring race: a cat 4 course?</textarea></div>
     <article id="git-workflow"><svg class="branch" viewBox="0 0 320 200" role="img" aria-label="Two branches that split from main and merge back"><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M20 100H300" stroke="var(--link)"/><path d="M70 100C100 100 100 45 130 45H165C195 45 195 100 220 100" stroke="var(--coral)"/><path d="M70 100C100 100 100 155 130 155H205C240 155 240 100 270 100" stroke="var(--soft)"/></g><g fill="var(--bg)" stroke="var(--ink)" stroke-width="4"><circle cx="70" cy="100" r="8"/><circle cx="148" cy="45" r="8"/><circle cx="168" cy="155" r="8"/><circle cx="220" cy="100" r="8"/><circle cx="270" cy="100" r="8"/></g></svg><h3>Git workflow basics</h3><p class="note">Finished. Team of three</p><p>We practiced branches, pull requests and reviews, then caused a merge conflict on purpose and resolved it. The first try didn’t conflict because the second branch already had the change.</p><p data-repo="Git-Workflow-Basics"></p></article>
   </div>
 </div></section>
+
+<style>
+.jobs{border-top:4px solid var(--ink)}.jobs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.jobs b{font-size:19px;line-height:1.3}.jobs span{font-size:15px;color:var(--soft)}.jobs p{grid-column:1/-1;margin:4px 0 0;font-size:16px}
+@media(max-width:480px){.jobs div{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--blue);color:#fff;border:0}.contact a{color:#fff;font-weight:700;font-size:clamp(19px,2.2vw,25px);overflow-wrap:anywhere}
+.contact dl{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px 20px;align-items:baseline}.contact dd{margin:0}
+@media(max-width:480px){.contact dl{grid-template-columns:minmax(0,1fr);gap:2px}.contact dd{margin-bottom:14px}}
+</style>
+<section id="about"><div class="wrap split">
+  <div>
+    <h2>About me</h2>
+    <p style="margin-top:18px">I’m an honors student and a junior at Southern Nazarene University, with a double major in computer science and finance and a minor in mathematics. I expect to graduate in May 2028.</p>
+    <p>I want to become a business or technology consultant, using software and finance to help companies solve problems. These projects come from my classes and from tools and apps I started on my own. I use AI tools to help me design and build, and I say where a project is unfinished.</p>
+    <h3>Skills</h3>
+    <p>Python, JavaScript, SQL, data analysis</p>
+    <h3>Certifications</h3>
+    <p>Advanced Python (ed2go), Intro to SQL (Simplilearn), Social Media Marketing (HubSpot)</p>
+    <h3>Honors</h3>
+    <p>Eagle Scout, National Society of Leadership and Success, four-year Kairos Scholar</p>
+  </div>
+  <div class="jobs">
+    <div><b>Resident Assistant</b><span>Aug 2025 to present</span><p>Southern Nazarene University. Look after the safety and well-being of 22 residents.</p></div>
+    <div><b>Mathematics Tutor</b><span>Aug 2024 to present</span><p>Superprof. Teach middle and high school students, from Algebra through Pre-Calculus.</p></div>
+    <div><b>Development and Management Intern</b><span>May to Aug 2025</span><p>Ivy League Entertainment. Ran social media campaigns for several artists and used engagement data to adjust them.</p></div>
+    <div><b>Bank Teller</b><span>Sep 2024 to Aug 2025</span><p>First Bethany Bank &amp; Trust. Handled customer transactions and was accountable for about $20,000 in bank assets.</p></div>
+    <div><b>Crew Manager</b><span>Mar 2021 to Aug 2024</span><p>The Barn at the Woods. Started as a crew member and was promoted to manager in May 2023.</p></div>
+  </div>
+</div></section>
 </main>
 
-<style>.about{background:var(--blue);color:#fff;border:0}.about a{color:#fff;font-weight:700}.about p{font-size:19px}</style>
-<section class="about" id="about"><div class="wrap split">
-  <h2>About me</h2>
-  <div>
-    <p>I’m a junior at Southern Nazarene University and expect to graduate in May 2028. These projects come from my classes and from tools and apps I started on my own.</p>
-    <p>I use AI tools to help me design and build, and I say where a project is unfinished.</p>
-    <p><a href="https://github.com/yoshdavid136">github.com/yoshdavid136</a></p>
-  </div>
+<section class="contact" id="contact"><div class="wrap split">
+  <h2>Get in touch</h2>
+  <dl>
+    <dt>Email</dt><dd><a href="mailto:daisallen16@gmail.com">daisallen16@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/david-allen-4605b8349/">linkedin.com/in/david-allen-4605b8349</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/yoshdavid136">github.com/yoshdavid136</a></dd>
+  </dl>
 </div></section>
 
 <script src="logic.js"></script>
