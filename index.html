@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Allen projects</title>
+<meta name="claude:search" content="A software portfolio with 14 computer science projects, finished and unfinished. Visitors run working demos in the page: a pathfinding grid, a running app, a text editor, a Kubernetes cluster, a profile scorer and a video clip picker. Bold track-blue and white page with coral accents. Also: developer portfolio, project showcase, personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1020);--ink:light-dark(#0c1a3d,#eef2ff);--soft:light-dark(#4a5878,#aab6d6);--line:light-dark(#cdd6ea,#2b3761);--pale:light-dark(#e3ebff,#151e3c);--blue:#1747c9;--deep:#0d2f91;--coral:#ff5a36;--link:light-dark(#1747c9,#9db8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:20px;line-height:1.2}p+h3,ul+h3{margin-top:24px}h3+ul,h3+p{margin-top:8px}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:5px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid currentColor;background:none;font-weight:700;cursor:pointer;border-radius:3px}
+button.on,button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.state{font-size:15px;color:var(--soft);margin:10px 0 18px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.split,.flip{grid-template-columns:minmax(0,1fr)}.late{order:2}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+.hero nav{display:flex;gap:22px;padding:20px 0;font-weight:700}.hero nav b{margin-right:auto}.hero a{color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(42px,5.2vw,68px);margin-bottom:20px}
+.hero p{font-size:19px}
+#grid{width:100%;display:block;background:var(--deep);border:4px solid #fff;touch-action:manipulation;cursor:crosshair}
+#grid rect{fill:#1747c9;stroke:#0d2f91;stroke-width:1}#grid .seen{fill:#6f94f5}#grid .wall{fill:#07173f}
+#grid polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.score{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;gap:16px}.score b{display:block;font-size:clamp(18px,2vw,23px);line-height:1.2}
+.key{display:inline-block;width:30px;height:0;border-top:5px solid var(--coral);vertical-align:middle;margin-right:8px}.key.g{border-top:4px dashed #fff}
+.hero button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+  <nav aria-label="Main"><b>David Allen</b><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/yoshdavid136">GitHub</a></nav>
+  <div class="in">
+    <div>
+      <h1>I build software you can try</h1>
+      <p>I’m a computer science student at Southern Nazarene University. Below are 14 projects, finished and unfinished, with what each one does and how it works.</p>
+      <p>This grid is one of them. Two search algorithms race from <b>S</b> to <b>G</b>. Click cells to add or remove walls.</p>
+    </div>
+    <div>
+      <svg id="grid" role="img" aria-label="Pathfinding grid with walls and two routes"></svg>
+      <div class="score" aria-live="polite"><div><span class="key"></span>A*<b id="aOut"></b></div><div><span class="key g"></span>Greedy<b id="gOut"></b></div></div>
+      <div class="row"><button id="newMap">New map</button><button id="trap">Show a trap for greedy</button><button id="showA" aria-pressed="true">Cells A* checked</button><button id="showG" aria-pressed="false">Cells greedy checked</button></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<style>
+#list{border-top:4px solid var(--ink);margin-top:24px}
+#list a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) 110px;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+#list a:hover b{color:var(--link);text-decoration:underline}#list b{font-size:19px;line-height:1.3}#list span:last-child{font-weight:700;text-align:right}
+@media(max-width:640px){#list a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}#list a span:nth-child(2){grid-row:2;grid-column:1/-1}}
+</style>
+<section id="projects" style="border:0"><div class="wrap">
+  <h2>All projects</h2>
+  <div class="row" id="filters" style="margin-top:20px"></div>
+  <div id="list"></div>
+</div></section>
+
+<style>
+.phone{width:min(330px,100%);margin:0 auto;background:#0f172a;color:#fff;border:10px solid #05070d;border-radius:38px;overflow:hidden;height:640px;display:flex;flex-direction:column}
+.phone .scr{flex:1;display:flex;flex-direction:column;overflow:hidden}.phone .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #334155}
+.phone .tabs button{border:0;border-radius:0;font-size:14px;padding:6px;min-height:54px;color:#94a3b8;background:none}.phone .tabs button[aria-selected=true]{color:#fff;background:#1e293b}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:26px 8px 14px}.mets b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}.mets span{font-size:13px;color:#94a3b8}
+.ctl{display:flex;gap:10px;padding:0 18px 18px}.ctl button{flex:1;border:0;border-radius:14px;color:#07130b}
+#route{flex:1;width:100%;min-height:0;background:#1e293b;border-radius:22px 22px 0 0;display:block}
+.pad{padding:22px 18px;overflow:auto;flex:1}.pad h3{margin-bottom:12px}.item{background:#1e293b;border-radius:12px;padding:11px 14px;margin-bottom:9px;font-size:15px;line-height:1.35}.item b{display:block}.item span{color:#a9b7cc}
+.phone input[type=range]{width:100%;accent-color:#38bdf8;height:44px}
+</style>
+<section id="wegottarun"><div class="wrap split">
+  <div>
+    <h2>We Gotta Run!</h2>
+    <p class="state">Mobile app, in progress. React Native, Expo, FastAPI, PostgreSQL with PostGIS</p>
+    <p>An app that helps runners find clubs nearby, track a run with GPS, and follow a training plan. Try the three tabs. This is a browser version of the screens, with sample data.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li>The phone records GPS points, even in the background, and adds up the distance between them.</li>
+      <li>When a run is saved, the database measures the route again, so the stored distance doesn’t depend on what the phone claims.</li>
+      <li>Nearby clubs come from a location index that searches by radius.</li>
+      <li>Training plans come from an AI model. The reply has to match a strict format of seven days a week before the app accepts it.</li>
+    </ul>
+    <h3>What’s left</h3>
+    <p>Sign-up and login, club chat, and real athlete profiles. The three screens, two backend services and the Strava token exchange are written, but the app can’t be used end to end yet.</p>
+    <p data-repo="wegottarun"></p>
+  </div>
+  <div><div class="phone"><div class="scr" id="scr"></div><div class="tabs" role="tablist" id="tabs"></div></div></div>
+</div></section>
+
+<style>
+.ed{border:1px solid var(--line);background:var(--pale)}.ed .bar{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--soft);background:var(--bg);border-radius:3px;font-size:16px}.ed label{font-size:14px;font-weight:700}
+.box{position:relative;background:var(--bg)}.box>*{margin:0;padding:18px;font:16px/1.6 Archivo,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:break-word;width:100%;height:290px;border:0;overflow:auto;scrollbar-gutter:stable}
+.box pre{position:absolute;inset:0;color:transparent;pointer-events:none}.box mark{background:light-dark(#ffc9bc,#8a2c17);color:transparent}.box mark.cur{background:var(--coral)}
+.box textarea{position:relative;background:none;resize:none;display:block}.foot{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;font-size:14px}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.pat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:44px 0 36px}.pat p{font-size:16px;margin-top:8px}
+@media(max-width:900px){.pat{grid-template-columns:1fr 1fr}}@media(max-width:480px){.pat{grid-template-columns:1fr}}
+</style>
+<section id="document-editor"><div class="wrap">
+  <div class="split flip">
+    <div class="ed late">
+      <div class="bar"><label>Find<input id="find" value="cat" autocomplete="off"></label><label>Replace with<input id="repl" value="dog" autocomplete="off"></label></div>
+      <div class="row" id="modes" style="padding:0 12px 12px"></div>
+      <div class="box"><pre id="hl" aria-hidden="true"></pre><textarea id="doc" aria-label="Document text" spellcheck="false"># Training log
+
+Easy six miles before class. The cat followed me for a block.
+
+## Next week
+
+Long run Saturday. Move intervals to Tuesday.
+Check the category for the spring race: a cat 4 course?</textarea></div>
+      <div class="row" style="padding:12px"><button id="next">Find next</button><button id="all">Replace all</button><button id="undo" disabled>Undo replace</button></div>
+      <div class="foot"><span id="hits" aria-live="polite"></span><span id="words"></span></div>
+    </div>
+    <div>
+      <h2>Document editor</h2>
+      <p class="state">Desktop app, finished. Python and Tkinter</p>
+      <p>A text and Markdown editor I built over a semester of Object-Oriented Design. It opens and saves files, warns about unsaved changes, has light and dark themes, and does find and replace three ways.</p>
+      <p>The version here runs the same search rules. Switch from Plain text to Whole word and “category” stops matching.</p>
+      <p>The third milestone replaced global variables and tangled file code with design patterns. I left out the Command pattern because nothing needed it.</p>
+      <p data-repo="document-editor"></p>
+    </div>
+  </div>
+  <div class="pat">
+    <div><h3>Facade</h3><p>One class handles opening, saving and errors. A failed save no longer switches you to a broken file.</p></div>
+    <div><h3>Observer</h3><p>The title, word count and highlighting update themselves when the text changes.</p></div>
+    <div><h3>Strategy</h3><p>Each search mode is its own class. Adding a mode takes one new class.</p></div>
+    <div><h3>Adapter</h3><p>Search uses plain positions like 25. The adapter converts them for Tkinter.</p></div>
+  </div>
+  <div class="split">
+    <figure><img src="img/editor2.webp" width="760" height="490" loading="lazy" alt="The desktop editor in its dark theme with the Find and Replace window open"><figcaption>The desktop app, dark theme, whole-word search</figcaption></figure>
+    <figure><a href="img/uml.webp"><img src="img/uml.webp" width="1800" height="1295" loading="lazy" alt="UML class diagram of the editor" style="background:#fff"></a><figcaption>The class diagram. Select it to see it full size.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.clu{background:var(--blue);color:#fff;padding:clamp(16px,2.5vw,28px)}.pods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0;min-height:112px}
+.pod{background:#fff;color:#0c1a3d;padding:12px;font-size:14px;line-height:1.4;border-radius:3px}.pod b{display:block;font-size:15px;overflow-wrap:anywhere}.pod button{margin-top:8px;min-height:44px;padding:4px 10px;font-size:14px;width:100%}
+.pod.new{background:#b9ccff}.pod.end{background:#ffc9bc}.pod.db{background:#07173f;color:#fff}
+.clu pre{background:#07173f;margin:14px 0 0;padding:14px;font-size:14px;line-height:1.5;overflow:auto;min-height:150px}.clu .row span{min-width:92px;font-weight:700}
+</style>
+<section id="kubernetes-fundamentals"><div class="wrap split">
+  <div>
+    <h2>Kubernetes lab</h2>
+    <p class="state">Software engineering lab, finished. Kubernetes, Docker, Node.js, MySQL</p>
+    <p>A web app and a database running on a local cluster, with a script that runs four experiments: scale it up, delete a running copy, add data without a rebuild, and read every log at once.</p>
+    <p>Delete a web pod here and watch a replacement start. Kubernetes keeps comparing what’s running with the number you asked for, and fixes the difference.</p>
+    <p>Send a few requests too. The app reports which pod answered, so you can see the work being shared.</p>
+    <p data-repo="kubernetes-fundamentals"></p>
+  </div>
+  <div class="clu">
+    <div class="row"><button id="less" aria-label="Fewer web pods">−</button><span id="want" aria-live="polite"></span><button id="more" aria-label="More web pods">+</button><button id="req">Send request</button><button id="ins">Add a message</button></div>
+    <div class="pods" id="pods"></div>
+    <pre id="resp" tabindex="0" aria-live="polite"></pre>
+    <p style="font-size:14px;margin:12px 0 0">A simulation of the lab, not a live cluster.</p>
+  </div>
+</div></section>
+
+<section id="grid-pathfinding"><div class="wrap split">
+  <div>
+    <h2>Grid pathfinding</h2>
+    <p class="state">Artificial intelligence midterm, finished. Python and PDDL</p>
+    <p>A robot has to cross a random grid. I solved the same grid with greedy search, with A*, and by turning it into a planning problem for a general-purpose planner.</p>
+    <p data-repo="grid-pathfinding"></p>
+  </div>
+  <div>
+    <style>.cmp div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.cmp div:first-child{border-top:4px solid var(--ink)}.cmp b{font-size:19px;line-height:1.3}.cmp p{margin:0}@media(max-width:480px){.cmp div{grid-template-columns:1fr;gap:2px}}</style>
+    <div class="cmp">
+      <div><b>Greedy</b><p>Always steps toward the cell that looks closest to the goal. Usually checks fewer cells, but it can be lured into a longer route.</p></div>
+      <div><b>A*</b><p>Also counts the steps taken so far, so the route it returns is always a shortest one.</p></div>
+      <div><b>Planner</b><p>The grid becomes a list of free cells and which ones touch. A wall is just a missing connection, so one rule file covers every grid.</p></div>
+    </div>
+    <p style="margin-top:20px">In a test on 400 random grids, greedy took a longer route than A* on 47. <a href="#top" id="toTrap">See a grid that fools it</a></p>
+  </div>
+</div></section>
+
+<style>
+.prof{display:grid;gap:14px}.prof label{font-weight:700;font-size:15px;display:block}.prof input[type=range]{width:100%;accent-color:var(--blue);height:36px;display:block}.prof textarea,.prof select{width:100%;padding:10px 12px;border:1px solid var(--soft);border-radius:3px;background:var(--bg);font-size:16px;font-weight:400;min-height:44px}
+.prof .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res{background:var(--pale);padding:clamp(18px,2.5vw,30px)}.big{display:flex;align-items:baseline;gap:18px}.big b{font-size:76px;line-height:1;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}.big span{font-size:24px;font-weight:700}
+.sig{display:grid;grid-template-columns:112px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:15px;margin-top:10px}.sig i{height:16px;background:var(--bg);display:block}.sig i u{display:block;height:100%;background:var(--blue);min-width:2px}.sig span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section id="socialfinder"><div class="wrap">
+  <div class="split" style="align-items:end;margin-bottom:32px">
+    <div><h2>Socialfinder</h2><p class="state" style="margin-bottom:0">Command-line tool, finished. Python</p></div>
+    <div><p>Scores Instagram and TikTok profiles from 0 to 100 on how well they fit a niche, and explains each score. You describe the niche in a small settings file. It doesn’t message anyone. Change the profile below to see the score move.</p><p data-repo="socialfinder"></p></div>
+  </div>
+  <div class="split flip">
+    <div class="prof">
+      <label>Bio<textarea id="pBio" rows="2">Online strength coach. Nutrition tips. Link in bio</textarea></label>
+      <div class="two"><label>Followers: <span id="oF"></span><input type="range" id="pF" min="2" max="6.4" step="0.01" value="4.27"></label><label>Engagement: <span id="oE"></span><input type="range" id="pE" min="0" max="8" step="0.1" value="2.6"></label></div>
+      <div class="two"><label>Last post: <span id="oD"></span><input type="range" id="pD" min="0" max="60" value="12"></label><label>Public contact<select id="pC"><option value="email">Email</option><option value="link" selected>Link only</option><option value="none">None</option></select></label></div>
+      <div class="row" id="presets"></div>
+      <p class="note">This is the fitness coach example that ships with the tool. Sample profiles are made up.</p>
+    </div>
+    <div class="res" aria-live="polite"><div class="big"><b id="pts"></b><span id="tier"></span></div><div id="sigs"></div><p id="why" style="margin:16px 0 0;font-size:15px"></p></div>
+  </div>
+</div></section>
+
+<style>
+#tl{width:100%;height:270px;display:block}#tl text{fill:var(--ink);font-size:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.picks span{background:var(--coral);color:#210a03;padding:6px 12px;font-size:15px;font-weight:700;border-radius:3px;font-variant-numeric:tabular-nums}
+</style>
+<section id="clippingbot"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>ClippingBot</h2>
+      <p class="state">Web app, prototype. Python, Flask, Whisper, Claude, FFmpeg</p>
+      <p>Turns a long stream into a short highlight reel that copies the pacing of a clip you like. It listens for loud moments, transcribes the speech, and asks an AI model to rate each stretch. Then it cuts the best ones together with captions.</p>
+      <p data-repo="clippingbot"></p>
+    </div>
+    <figure><img src="img/clip.webp" width="1100" height="800" loading="lazy" alt="ClippingBot upload screen with template and source video areas"><figcaption>The upload screen</figcaption></figure>
+  </div>
+  <h3 style="margin:44px 0 8px">How it picks clips</h3>
+  <p>A loud moment raises the rating of any stretch it falls in. The bot takes the highest-rated stretches that don’t overlap. Sample five-minute video:</p>
+  <p class="note">Lower bar: speech rating. Upper bar: loudness boost. Triangle: loud moment. Coral: a clip it keeps.</p>
+  <div class="scroll"><svg id="tl" role="img" aria-label="Timeline of ratings, loud moments and picked clips"></svg></div>
+  <div class="row"><label style="font-weight:700">Clips to keep: <span id="oN"></span><input type="range" id="cN" min="1" max="8" value="4" style="display:block;width:220px;height:44px;accent-color:var(--blue)"></label><button id="loud" aria-pressed="true">Use loud moments</button></div>
+  <div class="picks" id="picks" aria-live="polite"></div>
+</div></section>
+
+<section id="outreach"><div class="wrap">
+  <h2>Research and outreach tools</h2>
+  <p class="state">Five related tools. Python, FastAPI, Playwright, SQLite</p>
+  <div class="row" id="tools" role="tablist" style="margin-bottom:26px"></div>
+  <div class="split" id="tool"></div>
+</div></section>
+
+<style>.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}.three h3{margin:16px 0 4px}.three img{border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:top left;width:100%}.three p{font-size:16px}@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.branch{aspect-ratio:16/10;width:100%;background:var(--pale);display:block}</style>
+<section id="smaller"><div class="wrap">
+  <h2>Smaller projects</h2>
+  <div class="three">
+    <article id="aviation-site-template"><img src="img/av2.webp" width="1200" height="750" loading="lazy" alt="Aircraft and rates page with placeholder cards"><h3>Aviation site template</h3><p class="note">In progress. HTML, CSS, JavaScript</p><p>An eight-page responsive site for a small aviation business, with pages for scheduling, aircraft and rates. The layout is done. The text and photos are still placeholders, and the contact form isn’t connected.</p><p data-repo="aviation-site-template"></p></article>
+    <article id="docker-website"><img src="img/docker.webp" width="900" height="500" loading="lazy" alt="A plain web page titled David's Container Corner"><h3>Docker website</h3><p class="note">Finished. Docker, nginx</p><p>A lab where I packaged a web page as a container image, then changed it and shipped it as a second version.</p><p data-repo="docker-website"></p></article>
+    <article id="git-workflow"><svg class="branch" viewBox="0 0 320 200" role="img" aria-label="Two branches that split from main and merge back"><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M20 100H300" stroke="var(--link)"/><path d="M70 100C100 100 100 45 130 45H165C195 45 195 100 220 100" stroke="var(--coral)"/><path d="M70 100C100 100 100 155 130 155H205C240 155 240 100 270 100" stroke="var(--soft)"/></g><g fill="var(--bg)" stroke="var(--ink)" stroke-width="4"><circle cx="70" cy="100" r="8"/><circle cx="148" cy="45" r="8"/><circle cx="168" cy="155" r="8"/><circle cx="220" cy="100" r="8"/><circle cx="270" cy="100" r="8"/></g></svg><h3>Git workflow basics</h3><p class="note">Finished. Team of three</p><p>We practiced branches, pull requests and reviews, then caused a merge conflict on purpose and resolved it. The first try didn’t conflict because the second branch already had the change.</p><p data-repo="Git-Workflow-Basics"></p></article>
+  </div>
+</div></section>
+</main>
+
+<style>.about{background:var(--blue);color:#fff;border:0}.about a{color:#fff;font-weight:700}.about p{font-size:19px}</style>
+<section class="about" id="about"><div class="wrap split">
+  <h2>About me</h2>
+  <div>
+    <p>I’m a junior at Southern Nazarene University and expect to graduate in May 2028. These projects come from my classes and from tools and apps I started on my own.</p>
+    <p>I use AI tools to help me design and build, and I say where a project is unfinished.</p>
+    <p><a href="https://github.com/yoshdavid136">github.com/yoshdavid136</a></p>
+  </div>
+</div></section>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
